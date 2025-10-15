@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f0fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(150, 130, 190, 0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 {
+      text-align: center;
+      color: #6a5acd;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #4b3869;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #fdfaff;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #b39ddb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #a18bd0;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .toggle-link a {
+      color: #6a5acd;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="signupSection">
+      <h2>Student Signup</h2>
+      <form id="signupForm">
+        <label>Student Name</label>
+        <input type="text" id="name" required />
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required />
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required />
+
+        <label>Email ID</label>
+        <input type="email" id="email" required />
+
+        <label>Username</label>
+        <input type="text" id="username" placeholder="e.g. peter_056" required />
+
+        <button type="submit">Sign Up</button>
+      </form>
+      <div class="toggle-link">
+        Already registered? <a onclick="showLogin()">Login here</a>
+      </div>
+    </div>
+
+    <div id="loginSection" class="hidden">
+      <h2>Student Login</h2>
+      <form id="loginForm">
+        <label>Username</label>
+        <input type="text" id="loginUsername" required />
+
+        <label>Date of Birth</label>
+        <input type="date" id="loginDob" required />
+
+        <button type="submit">Login</button>
+      </form>
+      <div class="toggle-link">
+        New student? <a onclick="showSignup()">Sign up here</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+
+    function showLogin() {
+      document.getElementById("signupSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+    }
+
+    function showSignup() {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("signupSection").classList.remove("hidden");
+    }
+
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const dob = document.getElementById("dob").value;
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const username = document.getElementById("username").value.trim();
+
+      const exists = students.some(s => s.username === username);
+
+      if (exists) {
+        alert("You have already registered, please login");
+        showLogin();
+      } else {
+        students.push({ name, dob, phone, email, username });
+        localStorage.setItem("students", JSON.stringify(students));
+        alert(`Hello ${name}`);
+        showLogin();
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim();
+      const dob = document.getElementById("loginDob").value;
+
+      const match = students.find(s => s.username === username && s.dob === dob);
+
+      if (match) {
+        window.location.href = "new.html";
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

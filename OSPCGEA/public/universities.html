@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Universities in Jammu and Kashmir</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+body{background:#f7f0ff;color:#333;}
+.navbar{background:#9B59B6;color:white;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;flex-wrap:wrap;}
+.navbar h1{font-size:22px;font-weight:bold;}
+.navbar .categories{display:flex;gap:10px;flex-wrap:wrap;}
+.navbar .categories button{padding:8px 12px;border:none;border-radius:8px;background:#AF7AC5;color:white;cursor:pointer;transition:.3s;}
+.navbar .categories button:hover{background:#C39BD3;}
+.search-filter{margin:20px auto;max-width:900px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.search-filter input{padding:12px;border-radius:10px;border:1px solid #aaa;font-size:14px;min-width:200px;}
+.college-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:20px 30px;}
+.college-card{border-radius:15px;padding:20px;background:linear-gradient(135deg,#EDE0FF,#D1B2FF);color:#3C1361;box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;cursor:pointer;}
+.college-card:hover{transform:translateY(-8px);box-shadow:0 10px 25px rgba(0,0,0,.25);}
+.college-card h3{margin-bottom:10px;font-size:18px;font-weight:bold;}
+.college-card p{font-size:14px;margin-bottom:5px;}
+.college-card a{color:#6C3483;text-decoration:none;}
+.college-card a:hover{text-decoration:underline;}
+.tag{position:absolute;top:15px;right:15px;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:white;background:#290787;}
+#noResults{display:none;text-align:center;font-size:18px;margin-top:30px;color:#8E44AD;}
+footer{text-align:center;padding:15px 0;background:#9B59B6;color:white;margin-top:40px;border-radius:15px 15px 0 0;}
+@media screen and (max-width:600px){.navbar{flex-direction:column;}.search-filter{flex-direction:column;}}
+/* Modal */
+.modal{display:none;position:fixed;z-index:999;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.6);overflow:auto;}
+.modal-content{background-color:#fff;margin:10% auto;padding:20px;border-radius:12px;width:90%;max-width:500px;position:relative;}
+.close-btn{position:absolute;top:10px;right:15px;font-size:20px;font-weight:bold;color:#333;cursor:pointer;}
+.modal-content ul{margin-top:10px;padding-left:20px;}
+.modal-content p{margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <h1>Universities in Jammu and Kashmir</h1>
+  <div class="categories">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('University')">Universities</button>
+  </div>
+</div>
+
+<div class="search-filter">
+  <input type="text" id="searchInput" placeholder="Search universities or city..." onkeyup="filterCards()">
+</div>
+
+<div class="college-container" id="collegeContainer">
+
+  <!-- 1 -->
+  <div class="college-card" data-category="University" data-details="City: Srinagar | Address: Hazratbal, Srinagar, Jammu & Kashmir - 190006 | Email: info@kashmiruniversity.net | Website: www.kashmiruniversity.net">
+    <span class="tag">University</span>
+    <h3>University of Kashmir</h3>
+    <p><strong>City:</strong> Srinagar</p>
+    <p><strong>Address:</strong> Hazratbal, Srinagar, Jammu & Kashmir - 190006</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="college-card" data-category="University" data-details="City: Jammu | Address: Gujarbasti, Jammu, Jammu & Kashmir - 180006 | Website: www.jammuuniversity.in">
+    <span class="tag">University</span>
+    <h3>University of Jammu</h3>
+    <p><strong>City:</strong> Jammu</p>
+    <p><strong>Address:</strong> Gujarbasti, Jammu, Jammu & Kashmir - 180006</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="college-card" data-category="University" data-details="City: Srinagar | Address: Main Campus Chatha Jammu, 180009 | Website: www.skuastkashmir.ac.in">
+    <span class="tag">University</span>
+    <h3>Sher-e-Kashmir University of Agricultural Sciences and Technology of Kashmir</h3>
+    <p><strong>City:</strong> Srinagar</p>
+    <p><strong>Address:</strong> Main Campus Chatha Jammu, 180009</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="college-card" data-category="University" data-details="City: Katra | Address: Sub-Post Office, Katra, Jammu and Kashmir - 182320 | Email: info@smvdu.ac.in | Website: www.smvdu.ac.in">
+    <span class="tag">University</span>
+    <h3>Shri Mata Vaishno Devi University</h3>
+    <p><strong>City:</strong> Katra</p>
+    <p><strong>Address:</strong> Sub-Post Office, Katra, Jammu and Kashmir - 182320</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="college-card" data-category="University" data-details="City: Pulwama | Address: 1, University Avenue, Awantipora, Jammu and Kashmir - 192122 | Website: www.islamicuniversity.edu.in">
+    <span class="tag">University</span>
+    <h3>Islamic University of Science and Technology</h3>
+    <p><strong>City:</strong> Pulwama</p>
+    <p><strong>Address:</strong> 1, University Avenue, Awantipora, Jammu and Kashmir - 192122</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="college-card" data-category="University" data-details="City: Rajouri | Address: Rajouri (J&K) - 185131 | Email: bgsbujk@gmail.com | Website: www.bgsbuniversity.org">
+    <span class="tag">University</span>
+    <h3>Baba Ghulam Shah Badhshah University</h3>
+    <p><strong>City:</strong> Rajouri</p>
+    <p><strong>Address:</strong> Rajouri (J&K) - 185131</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="college-card" data-category="University" data-details="City: Srinagar | Address: Sonwar (Near G.B. Pant Hospital), 190004 Srinagar, Jammu & Kashmir | Website: www.cukashmir.ac.in">
+    <span class="tag">University</span>
+    <h3>Central University of Kashmir</h3>
+    <p><strong>City:</strong> Srinagar</p>
+    <p><strong>Address:</strong> Sonwar (Near G.B. Pant Hospital), 190004 Srinagar</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="college-card" data-category="University" data-details="City: Jammu | Address: Bagla (Rahya Suchani), Distt. Samba, J&K | Email: registrar@cujammu.ac.in | Website: www.cujammu.ac.in">
+    <span class="tag">University</span>
+    <h3>Central University of Jammu</h3>
+    <p><strong>City:</strong> Jammu</p>
+    <p><strong>Address:</strong> Bagla (Rahya Suchani), Distt. Samba, J&K</p>
+  </div>
+
+</div>
+
+<p id="noResults">No universities found for this search.</p>
+
+<!-- Modal -->
+<div id="branchModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 id="modalCollegeName"></h3>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<footer>Source: Official University Websites | Jammu & Kashmir</footer>
+
+<script>
+function filterCards(){
+  let input=document.getElementById('searchInput').value.toLowerCase();
+  let cards=document.querySelectorAll('.college-card');
+  let anyVisible=false;
+  cards.forEach(card=>{
+    let text=card.innerText.toLowerCase();
+    if(text.includes(input)){
+      card.style.display='block';
+      anyVisible=true;
+    } else {
+      card.style.display='none';
+    }
+  });
+  document.getElementById('noResults').style.display=anyVisible?'none':'block';
+}
+
+function filterCategory(category){
+  let cards=document.querySelectorAll('.college-card');
+  let anyVisible=false;
+  cards.forEach(card=>{
+    if(category==='All'||card.dataset.category===category){
+      card.style.display='block';
+      anyVisible=true;
+    } else {
+      card.style.display='none';
+    }
+  });
+  document.getElementById('noResults').style.display=anyVisible?'none':'block';
+}
+
+// Modal handling
+const modal=document.getElementById('branchModal');
+function openModal(card){
+  const name=card.querySelector('h3').innerText;
+  const details=card.dataset.details.split('|');
+  document.getElementById('modalCollegeName').innerText=name;
+  const detailsContainer=document.getElementById('modalDetails');
+  detailsContainer.innerHTML='';
+  details.forEach(d=>{
+    const p=document.createElement('p');
+    p.innerText=d.trim();
+    detailsContainer.appendChild(p);
+  });
+  modal.style.display='block';
+}
+function closeModal(){modal.style.display='none';}
+window.onclick=function(e){if(e.target==modal){modal.style.display='none';}}
+
+document.querySelectorAll('.college-card').forEach(card=>{
+  card.addEventListener('click',()=>openModal(card));
+});
+</script>
+
+</body>
+</html>

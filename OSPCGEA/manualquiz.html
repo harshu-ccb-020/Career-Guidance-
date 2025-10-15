@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manual Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f0fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      text-align: left;
+    }
+    h2 {
+      color: #6a5acd;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #6a5acd;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #5a4db2;
+    }
+    #output {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📘 Manual Mode Quiz</h2>
+    <label for="classSelect">Select your completed class:</label>
+    <select id="classSelect">
+      <option value="">-- Choose --</option>
+      <option value="10th">10th</option>
+      <option value="12th">12th</option>
+    </select>
+    <button onclick="getQuestions()">Start Quiz</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function getQuestions() {
+      const selectedClass = document.getElementById("classSelect").value;
+      if (!selectedClass) {
+        alert("Please select your completed class.");
+        return;
+      }
+
+      fetch("/get-questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completedClass: selectedClass })
+      })
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("output").innerHTML = html;
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        document.getElementById("output").innerHTML = "<p>Something went wrong.</p>";
+      });
+    }
+  </script>
+</body>
+</html>

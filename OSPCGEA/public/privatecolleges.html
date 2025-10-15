@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Colleges in J&K</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: #f7f0ff; color: #333; }
+
+.navbar {
+    background: #9B59B6;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;
+}
+.navbar h1 { font-size: 22px; font-weight: bold; }
+.navbar .categories { display: flex; gap: 10px; flex-wrap: wrap; }
+.navbar .categories button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #AF7AC5;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.navbar .categories button:hover { background: #C39BD3; }
+
+.search-filter {
+    margin: 20px auto;
+    max-width: 900px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.search-filter input, .search-filter select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+    min-width: 200px;
+}
+
+.college-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px 30px;
+}
+.college-card {
+    border-radius: 15px;
+    padding: 20px;
+    background: linear-gradient(135deg, #EDE0FF, #D1B2FF);
+    color: #3C1361;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    
+}
+.college-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.college-card h3 { margin-bottom: 10px; font-size: 18px; font-weight: bold; }
+.college-card p { font-size: 14px; margin-bottom: 5px; }
+.college-card a { color: #6C3483; text-decoration: none; }
+.college-card a:hover { text-decoration: underline; }
+
+.tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+.Engineering { background: #290787; }
+.Medical { background: #290787; }
+.Arts { background: #290787; }
+.Law { background: #290787; }
+.Hotel { background: #290787; }
+
+#noResults { display: none; text-align: center; font-size: 18px; margin-top: 30px; color: #8E44AD; }
+
+footer {
+    text-align: center;
+    padding: 15px 0;
+    background: #9B59B6;
+    color: white;
+    margin-top: 40px;
+    border-radius: 15px 15px 0 0;
+}
+
+@media screen and (max-width: 600px) {
+    .navbar { flex-direction: column; }
+    .search-filter { flex-direction: column; }
+}
+
+/* Modal CSS */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    overflow: auto;
+}
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+.modal-content ul { margin-top: 10px; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>Private Colleges in J&K</h1>
+    <div class="categories">
+        <button onclick="filterCategory('All')">All</button>
+        <button onclick="filterCategory('Engineering')">Engineering</button>
+        <button onclick="filterCategory('Medical')">Medical</button>
+        <button onclick="filterCategory('Arts')">Arts</button>
+        <button onclick="filterCategory('Law')">Law</button>
+        <button onclick="filterCategory('Hotel')">Hotel Mgmt</button>
+        <button onclick="filterCategory('Commerce')">Commerce</button>
+    </div>
+</div>
+
+<div class="search-filter">
+    <input type="text" id="searchInput" placeholder="Search colleges or branches..." onkeyup="filterCards()">
+    <select id="branchFilter" onchange="filterCards()">
+        <option value="">All Branches</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Mechanical">Mechanical</option>
+        <option value="Civil">Civil</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Electronics & Communication">Electronics & Communication</option>
+        <option value="MBBS">MBBS</option>
+        <option value="MD">MD</option>
+        <option value="Nursing">Nursing</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Allied Health Courses">Allied Health Courses</option>
+        <option value="Law">Law</option>
+        <option value="BA LLB">BA LLB</option>
+        <option value="BA">BA</option>
+        <option value="Bcom Honors">Bcom Honors</option>
+        <option value="Bcom">Bcom</option>
+        <option value="Hotel Management">Hotel Management</option>
+        <option value="Aviation">Aviation</option>
+        <option value="BHM">BHM</option>
+    </select>
+</div>
+
+<div class="college-container" id="collegeContainer">
+
+    <!-- Engineering -->
+    <div class="college-card" data-category="Engineering" data-branches="Computer Science, Mechanical, Civil, Electrical, Electronics & Communication, B.Tech" onclick="openModal(this)">
+        <span class="tag Engineering">Engineering</span>
+        <h3>Model Institute of Engineering and Technology (MIET), Jammu</h3>
+        <p><strong>Details:</strong> Established in 1999, offers UG, PG, and doctoral programs in Engineering, Business Administration, Commerce, and Law.</p>
+        <p><strong>Website:</strong> <a href="http://mietjmu.in" target="_blank">mietjmu.in</a></p>
+    </div>
+    <div class="college-card" data-category="Engineering" data-branches="Computer Science, Mechanical, Civil, Electrical, Electronics & Communication" onclick="openModal(this)">
+        <span class="tag Engineering">Engineering</span>
+        <h3>Yogananda College of Engineering and Technology (YCET), Jammu</h3>
+        <p><strong>Location:</strong> Gurha Brahmana (Patoli), Akhnoor Road, Jammu</p>
+        <p><strong>Website:</strong> <a href="http://ycet.org" target="_blank">ycet.org</a></p>
+    </div>
+    <div class="college-card" data-category="Engineering" data-branches="Computer Science, Mechanical, Civil, Electrical, Electronics & Communication" onclick="openModal(this)">
+        <span class="tag Engineering">Engineering</span>
+        <h3>SSM College of Engineering, Baramulla</h3>
+        <p>Offers various engineering programs with strong infrastructure and academic excellence.</p>
+        <p><strong>Website:</strong> <a href="https://www.ssmengg.edu.in/" target="_blank">https://www.ssmengg.edu.in/</a></p>
+    </div>
+    <div class="college-card" data-category="Engineering" data-branches="Civil, Environmental Engineering" onclick="openModal(this)">
+        <span class="tag Engineering">Engineering</span>
+        <h3>TR Memorial College of Engineering and Research, Budgam</h3>
+        <p>B.Tech programs in Civil and Environmental Engineering.</p>
+    </div>
+
+    <!-- Medical -->
+    <div class="college-card" data-category="Medical" data-branches="MBBS, MD" onclick="openModal(this)">
+        <span class="tag Medical">Medical</span>
+        <h3>Acharya Shri Chander College of Medical Sciences (ASCOMS), Jammu</h3>
+        <p>Established in 1995, only private medical college in J&K offering MBBS and MD, affiliated with University of Jammu.</p>
+        <p><strong>Website:</strong> <a href="#" target="_blank">Careers360 Medicine</a></p>
+    </div>
+
+    <div class="college-card" data-category="Medical" data-branches="MBBS, BDS" onclick="openModal(this)">
+        <span class="tag Medical">Medical</span>
+        <h3>Shri Mata Vaishno Devi University Medical College, Katra</h3>
+        <p>Programs: MBBS & BDS, affiliated with Shri Mata Vaishno Devi University.</p>
+        <p><strong>Website:</strong> <a href="https://www.smvdu.ac.in/" target="_blank">smvdu.ac.in</a></p>
+    </div>
+
+    <div class="college-card" data-category="Medical" data-branches="Nursing, Pharmacy, Allied Health Courses" onclick="openModal(this)">
+        <span class="tag Medical">Medical</span>
+        <h3>Private Paramedical/Nursing Institutes</h3>
+        <p>Various private institutes offering nursing, pharmacy, and allied health courses.</p>
+    </div>
+
+    <!-- Law -->
+    <div class="college-card" data-category="Law" data-branches="Law, BA LLB" onclick="openModal(this)">
+        <span class="tag Law">Law</span>
+        <h3>Dogra Law College, Jammu</h3>
+        <p>Offers 5-year B.A. LL.B program, ISO 9001:2015 certified.</p>
+        <p><strong>Website:</strong> <a href="http://dogralawcollege.co.in" target="_blank">dogralawcollege.co.in</a></p>
+    </div>
+    <div class="college-card" data-category="Law" data-branches="Law" onclick="openModal(this)">
+        <span class="tag Law">Law</span>
+        <h3>KC Law College, Jammu</h3>
+        <p>Provides law courses, affiliated with University of Jammu.</p>
+    </div>
+    <div class="college-card" data-category="Law" data-branches="Law, BA LLB" onclick="openModal(this)">
+        <span class="tag Law">Law</span>
+        <h3>Kashmir Creative Education Foundation Law College, Pulwama</h3>
+        <p>Integrated B.A. LL.B programs.</p>
+        <p><strong>Website:</strong> <a href="#" target="_blank">Careers360 Law</a></p>
+    </div>
+    <div class="college-card" data-category="Law" data-branches="Law" onclick="openModal(this)">
+        <span class="tag Law">Law</span>
+        <h3>Kashmir Law College, Srinagar</h3>
+        <p>First private law college in Srinagar, affiliated with University of Kashmir.</p>
+        <p><strong>Website:</strong> <a href="http://kashmirlawcollege.edu.in" target="_blank">kashmirlawcollege.edu.in</a></p>
+    </div>
+
+    <!-- Arts -->
+    <div class="college-card" data-category="Arts" data-branches="BA" onclick="openModal(this)">
+        <span class="tag Arts">Arts</span>
+        <h3>Bhargava Degree College, Samba</h3>
+        <p>Courses Offered: Bachelor of Arts (B.A.)</p>
+        <p>Affiliation: University of Jammu | NAAC accredited</p>
+        <p>Contact: (01923) 243253 / 9419148831</p>
+    </div>
+
+    <div class="college-card" data-category="Arts" data-branches="BA" onclick="openModal(this)">
+        <span class="tag Arts">Arts</span>
+        <h3>Sant Rocha Singh Degree College, Babliana, Jammu</h3>
+        <p>Courses Offered: Bachelor of Arts (B.A.)</p>
+        <p>Affiliation: University of Jammu</p>
+        <p>Contact: (0191) 2107498 / 9419795887</p>
+    </div>
+
+    <div class="college-card" data-category="Arts" data-branches="BA" onclick="openModal(this)">
+        <span class="tag Arts">Arts</span>
+        <h3>Jamia Tul Banat Saifni, Srinagar</h3>
+        <p>Courses Offered: Bachelor of Arts (B.A.)</p>
+        <p>Total Fees: ₹43,000</p>
+    </div>
+
+    <div class="college-card" data-category="Arts" data-branches="BA" onclick="openModal(this)">
+        <span class="tag Arts">Arts</span>
+        <h3>Swami Vishwatamanand Saraswati Degree College, Shiv Kashi, Sunderbani</h3>
+        <p>Courses Offered: Bachelor of Arts (B.A.)</p>
+        <p>Contact: (01960) 234830 / 236893</p>
+    </div>
+
+    <!-- Commerce -->
+    <div class="college-card" data-category="Commerce" data-branches="BCom" onclick="openModal(this)">
+        <span class="tag Arts">Commerce</span>
+        <h3>Gandhi Memorial College, Srinagar</h3>
+        <p>Courses Offered: Bachelor of Commerce (B.Com)</p>
+        <p>Affiliation: University of Kashmir</p>
+    </div>
+
+    <div class="college-card" data-category="Commerce" data-branches="BCom Honors" onclick="openModal(this)">
+        <span class="tag Arts">Commerce</span>
+        <h3>Gandhi Memorial College of Education, Jammu</h3>
+        <p>Courses Offered: Bachelor of Commerce (B.Com) Honors</p>
+        <p>Fees: ₹1.35 Lakhs | Affiliation: University of Jammu</p>
+    </div>
+
+    <div class="college-card" data-category="Commerce" data-branches="BCom" onclick="openModal(this)">
+        <span class="tag Arts">Commerce</span>
+        <h3>Dogra Degree College, Jammu</h3>
+        <p>Courses Offered: Bachelor of Commerce (B.Com)</p>
+        <p>Affiliation: University of Jammu</p>
+    </div>
+
+    <div class="college-card" data-category="Commerce" data-branches="BCom" onclick="openModal(this)">
+        <span class="tag Arts">Commerce</span>
+        <h3>Bhaskar Degree College, Udhampur</h3>
+        <p>Courses Offered: Bachelor of Arts / Bachelor of Commerce</p>
+        <p>Affiliation: University of Jammu | Contact: (01992) 277119 / 277849</p>
+    </div>
+
+    <!-- Hotel Management -->
+    <div class="college-card" data-category="Hotel" data-branches="Hotel Management, BHM, Aviation" onclick="openModal(this)">
+        <span class="tag Hotel">Hotel Mgmt</span>
+        <h3>Food Craft Institute, Jammu</h3>
+        <p>Dedicated to quality education and training in hospitality management.</p>
+        <p><strong>Website:</strong> <a href="http://fcijammu.org" target="_blank">fcijammu.org</a></p>
+    </div>
+
+    <div class="college-card" data-category="Hotel" data-branches="Hotel Management" onclick="openModal(this)">
+        <span class="tag Hotel">Hotel Mgmt</span>
+        <h3>Dream India Institute of Hotel Management, Jammu</h3>
+        <p>Offers various programs in hotel management and strong industry connections.</p>
+    </div>
+
+    <div class="college-card" data-category="Hotel" data-branches="Aviation, Hotel Management" onclick="openModal(this)">
+        <span class="tag Hotel">Hotel Mgmt</span>
+        <h3>Aptech Aviation Academy, Jammu</h3>
+        <p>Provides courses in aviation and hospitality management for global opportunities.</p>
+    </div>
+
+</div>
+
+<p id="noResults">No colleges found for this search/filter.</p>
+
+<!-- Modal Structure -->
+<div id="branchModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 id="modalCollegeName">College Name</h3>
+    <p><strong>Branches:</strong></p>
+    <ul id="modalBranches"></ul>
+  </div>
+</div>
+
+<footer></footer> 
+<script>
+function filterCards() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let branchFilter = document.getElementById('branchFilter').value.toLowerCase();
+    let cards = document.querySelectorAll('.college-card');
+    let anyVisible = false;
+
+    cards.forEach(card => {
+        let name = card.querySelector('h3').textContent.toLowerCase();
+        let branches = card.dataset.branches.toLowerCase();
+
+        if ((name.includes(input) || branches.includes(input)) &&
+            (branches.includes(branchFilter) || branchFilter === "")) {
+            card.style.display = 'block';
+            anyVisible = true;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+}
+
+function filterCategory(category) {
+    let cards = document.querySelectorAll('.college-card');
+    let anyVisible = false;
+    cards.forEach(card => {
+        if(category === 'All' || card.dataset.category === category) {
+            card.style.display = 'block';
+            anyVisible = true;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+}
+
+// Modal JS
+function openModal(card) {
+    const modal = document.getElementById('branchModal');
+    const collegeName = card.querySelector('h3').innerText;
+    const branches = card.dataset.branches.split(',').map(b => b.trim());
+
+    document.getElementById('modalCollegeName').innerText = collegeName;
+    const branchList = document.getElementById('modalBranches');
+    branchList.innerHTML = '';
+    branches.forEach(branch => {
+        const li = document.createElement('li');
+        li.innerText = branch;
+        branchList.appendChild(li);
+    });
+
+    modal.style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('branchModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('branchModal');
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>

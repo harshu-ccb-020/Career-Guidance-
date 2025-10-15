@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College Categories</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f0fa;
+      color: #4b3869;
+    }
+    header {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+    header img {
+      max-width: 200px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+      color: #3b2c5e;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 40px 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #d1c4e9;
+      border-radius: 12px;
+      padding: 24px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(150, 130, 190, 0.1);
+      transition: transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 18px rgba(150, 130, 190, 0.2);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #5e3c8d;
+    }
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="colleges.png" alt="College Icon" />
+    <h1>Explore College Categories</h1>
+  </header>
+
+  <div class="container">
+    <a href="colleges.html" class="card">
+      <h2>Govt Colleges</h2>
+      <p>Government colleges are publicly funded institutions offering affordable education across various streams. They often have strong infrastructure and experienced faculty.</p>
+    </a>
+    <a href="privatecolleges.html" class="card">
+      <h2>Private Colleges</h2>
+      <p>Private colleges are independently managed and offer specialized programs with modern facilities. They may have higher fees but often provide industry-oriented training.</p>
+    </a>
+    <a href="universities.html" class="card">
+      <h2>Universities</h2>
+      <p>Universities offer a wide range of undergraduate, postgraduate, and research programs. They are recognized for academic excellence, innovation, and diverse opportunities.</p>
+    </a>
+  </div>
+</body>
+</html>

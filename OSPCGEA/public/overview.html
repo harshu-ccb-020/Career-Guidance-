@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Stream Gallery</title>
+  <style>
+    body {
+      background: #f3e8ff;
+      font-family: Arial, sans-serif;
+      color: #4b3869;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      padding-top: 20px;
+    }
+     header img {
+      max-width: 200px;
+      margin-bottom: 100px;
+       display: flex;
+  margin: 0 auto 10px;
+   position: relative
+
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    .card {
+      position: relative;
+      width: 200px;
+    }
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #aa80da;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 3px solid #e0c3fc;
+      background: #fff;
+    }
+    .card img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px #b39ddb;
+    }
+    .tooltip {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      color: #4b3869;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px #cbb4e6;
+      white-space: pre-line;
+      text-align: left;
+      width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover .tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(76, 61, 102, 0.25);
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-content {
+      background: #f8f4ff;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 8px 32px #b39ddb;
+      max-width: 90vw;
+      width: 800px;
+      max-height: 90vh;
+      text-align: center;
+      position: relative;
+      overflow-y: auto;
+    }
+    .modal-content img {
+      width: 300px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+      border-radius: 10px;
+      border: 2px solid #e0c3fc;
+    }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 24px;
+      color: #7c5eb6;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .close:hover {
+      color: #4b3869;
+    }
+    #modalDesc {
+      text-align: left;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="collegeoverview1.jpg" alt="College Icon" />
+  </header>
+  <h1>🌟 Explore Career Streams</h1>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" id="closeBtn">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    const streams = [
+      {
+        name: "Engineering",
+        image: "engineering.jpg",
+        branches: "Mechanical\nCivil\nElectrical\nComputer/IT\nElectronics & Communication\nChemical\nBiomedical\nAerospace\nEnvironmental\nAgricultural",
+        description: "Engineering is all about solving problems using science, math, and creativity. Engineers design and build things — from bridges and machines to apps and medical tools."
+      },
+      {
+        name: "Arts",
+        image: "arts.jpg",
+        branches: "Fine Arts\nPerforming Arts\nVisual Arts\nDesign",
+        description: "Creative expressions in visual and performing arts inspiring imagination and culture."
+      },
+      {
+        name: "Law",
+        image: "lawover.jpg",
+        branches: "Criminal Law\nCivil Law\nCorporate Law\nConstitutional Law",
+        description: "The study and practice of law promoting justice, rights, and societal order."
+      },
+      {
+        name: "Intermediate",
+        image: "intermediate.jpg",
+        branches: "MPC\nBiPC\nMBiPC\nCEC\nHEC\nMEC",
+        description: "Intermediate education helps students choose foundational subjects for future careers. MPC and BiPC lead to engineering and medicine, while CEC, HEC, and MEC support commerce and humanities."
+      },
+      {
+        name: "Diploma",
+        image: "diploma.jpg",
+        branches: "Computers\nElectrical\nElectronics & Communication\nCivil\nMechanical\nAutomobile",
+        description: "Diploma courses offer practical, job-ready skills in technical fields. Students can specialize in areas like computers, electronics, civil works, or automobile engineering."
+      }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const closeBtn = document.getElementById("closeBtn");
+
+    streams.forEach(stream => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = stream.image;
+      img.alt = stream.name;
+
+      const tooltip = document.createElement("div");
+      tooltip.className = "tooltip";
+      tooltip.textContent = stream.branches;
+
+      img.addEventListener("click", () => {
+        modalImg.src = stream.image;
+        modalTitle.textContent = stream.name;
+        modalDesc.textContent = stream.description;
+        modal.style.display = "flex";
+      });
+
+      card.appendChild(img);
+      card.appendChild(tooltip);
+      gallery.appendChild(card);
+    });
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+  <div style="text-align: center; margin-top: 60px;">
+  <p style="font-size: 1.2rem; color: #4b3869;">
+    Want to see colleges about your stream? Click it.
+  </p>
+  <a href="collegesoption.html" style="
+    display: inline-block;
+    background: linear-gradient(135deg, #d8c9f0, #b39ddb);
+    color: #fff;
+    font-weight: bold;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(100, 80, 140, 0.3);
+    transition: transform 0.2s;
+  ">
+    View Colleges ➤
+  </a>
+</div>
+</body>
+</html>

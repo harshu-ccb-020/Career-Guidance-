@@ -1,0 +1,80 @@
+app.post("/quiz", (req, res) => {
+  const { name, streams } = req.body;
+  const selectedStreams = Array.isArray(streams) ? streams : [streams];
+  let allQuestions = [];
+
+  selectedStreams.forEach(stream => {
+    questionBank[stream].forEach((q, i) => {
+      allQuestions.push({ ...q, stream, name: `q_${stream}_${i}` });
+    });
+  });
+
+  allQuestions = allQuestions.sort(() => Math.random() - 0.5);
+
+  let html = `
+  <html>
+    <head>
+      <title>Assessment</title>
+      <style>
+        /* Include your full CSS here (same as landing page) */
+        body { font-family: 'Segoe UI', sans-serif; background: #f3f0fa; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); width: 90%; max-width: 600px; text-align: left; position: relative; z-index: 1; }
+        h2 { color: #6a5acd; text-align: center; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input[type="text"], select { padding: 10px; font-size: 1rem; width: 100%; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; }
+        input[type="checkbox"], input[type="radio"] { margin-right: 8px; }
+        button { background: #6a5acd; color: white; border: none; padding: 12px 24px; font-size: 1rem; border-radius: 8px; cursor: pointer; margin-top: 20px; transition: background 0.3s ease; }
+        button:hover { background: #5a4db2; }
+        .cracker { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, #ffcc00 40%, transparent 41%); border-radius: 50%; animation: explode 1s ease-out forwards; z-index: 999; }
+        @keyframes explode { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(5); opacity: 0; } }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h2>Welcome, ${name}</h2>
+        <form action="/submit" method="POST">
+          <input type="hidden" name="name" value="${name}">
+          <input type="hidden" name="streams" value="${selectedStreams.join(",")}">
+  `;
+
+  allQuestions.forEach(q => {
+    html += `<p>${q.q}</p>`;
+    q.options.forEach(opt => {
+      html += `<label><input type="radio" name="${q.name}" value="${opt}" required> ${opt}</label><br>`;
+    });
+  });
+
+  html += `
+          <br><button type="submit">Submit Assessment</button>
+        </form>
+      </div>
+      <script>
+        function launchCrackers() {
+          const colors = ["#ffcc00", "#ff6666", "#66ccff", "#99ff99", "#ff99cc"];
+          for (let i = 0; i < 20; i++) {
+            const cracker = document.createElement("div");
+            cracker.className = "cracker";
+            cracker.style.top = Math.random() * window.innerHeight + "px";
+            cracker.style.left = Math.random() * window.innerWidth + "px";
+            cracker.style.background = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(cracker);
+            setTimeout(() => cracker.remove(), 1000);
+          }
+        }
+        window.onload = launchCrackers;
+        document.addEventListener("DOMContentLoaded", () => {
+          setInterval(() => {
+            const cracker = document.createElement("div");
+            cracker.className = "cracker";
+            cracker.style.left = Math.random() * window.innerWidth + "px";
+            cracker.style.top = Math.random() * window.innerHeight + "px";
+            document.body.appendChild(cracker);
+            setTimeout(() => cracker.remove(), 1000);
+          }, 500);
+        });
+      </script>
+    </body>
+  </html>
+  `;
+  res.send(html);
+});

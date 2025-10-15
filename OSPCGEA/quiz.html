@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mode Selection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 480px;
+      width: 90%;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 32px;
+      background: linear-gradient(to right, #2563eb, #9333ea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 1px 2px 8px #c7d2fe;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .mode-option img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      background: #fff;
+    }
+
+    .mode-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .mode-btn:hover {
+      background: #1e40af;
+    }
+
+    .snackbar {
+      visibility: hidden;
+      min-width: 280px;
+      background-color: #323232;
+      color: #fff;
+      text-align: left;
+      border-radius: 8px;
+      padding: 16px;
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .snackbar.show {
+      visibility: visible;
+      animation: fadein 0.5s, fadeout 0.5s 4.5s;
+    }
+
+    .snackbar button {
+      background: #9333ea;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @keyframes fadein {
+      from { bottom: 0; opacity: 0; }
+      to { bottom: 30px; opacity: 1; }
+    }
+
+    @keyframes fadeout {
+      from { bottom: 30px; opacity: 1; }
+      to { bottom: 0; opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #6b7280;
+      font-size: 1rem;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Select Your Mode</h2>
+
+    <div class="mode-option">
+      <img src="manualmodeimg.jpg" alt="Manual Mode">
+      <button class="mode-btn" onclick="selectMode('Manual Mode', 'http://localhost:3000')">Manual Mode</button>
+    </div>
+
+    <div class="mode-option">
+      <img src="voicemodeimg.jpg" alt="Voice Mode">
+      <button class="mode-btn" onclick="selectMode('Voice Mode', 'app.js')">Voice Mode</button>
+    </div>
+  </div>
+
+  <div id="snackbar" class="snackbar">
+    <span id="snackbarText"></span>
+    <button onclick="undoSelection()">Undo</button>
+  </div>
+
+  <script>
+    let selectedURL = "";
+
+    function selectMode(mode, url) {
+      selectedURL = url;
+      document.getElementById("snackbarText").textContent = `You have selected ${mode}`;
+      const snackbar = document.getElementById("snackbar");
+      snackbar.classList.add("show");
+
+      setTimeout(() => {
+        window.location.href = selectedURL;
+      }, 1500); // Redirect after 5 seconds unless undone
+    }
+
+    function undoSelection() {
+      selectedURL = "";
+      const snackbar = document.getElementById("snackbar");
+      snackbar.classList.remove("show");
+      location.reload(); // Refresh the page
+    }
+  </script>
+
+</body>
+</html>

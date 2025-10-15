@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scholarships in Jammu & Kashmir</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f0fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6a5acd;
+      margin-bottom: 30px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: #e6e0f8;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(106, 90, 205, 0.2);
+      width: 280px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(106, 90, 205, 0.3);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #4b3ca7;
+    }
+
+    .details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      font-size: 0.95em;
+      color: #444;
+      margin-top: 10px;
+    }
+
+    .card.active .details {
+      max-height: 300px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #dcd0ff;
+      color: #4b3ca7;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Scholarships in Jammu & Kashmir</h1>
+
+  <div class="card-container">
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>Post-Matric Scholarship</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> SC/ST/OBC students studying beyond Class 10.</p>
+        <p><strong>Exam:</strong> No entrance exam required.</p>
+        <p><strong>Benefits:</strong> Tuition fee reimbursement, maintenance allowance.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>PMSSS (AICTE)</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> Class 12 pass from J&K board or CBSE in J&K.</p>
+        <p><strong>Exam:</strong> Merit-based via AICTE portal.</p>
+        <p><strong>Benefits:</strong> ₹3 lakh tuition + ₹1 lakh maintenance.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>Merit-Cum-Means Scholarship</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> Minority students in professional/technical courses.</p>
+        <p><strong>Exam:</strong> No exam; merit + income-based.</p>
+        <p><strong>Benefits:</strong> ₹20,000 annually + fee support.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>JKBOSE Merit Scholarship</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> Top 10 students in Class 10 & 12 board exams.</p>
+        <p><strong>Exam:</strong> Based on board performance.</p>
+        <p><strong>Benefits:</strong> ₹5,000–₹10,000 one-time award.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>Central Sector Scholarship</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> Class 12 students with 80%+ marks.</p>
+        <p><strong>Exam:</strong> No exam; apply via NSP portal.</p>
+        <p><strong>Benefits:</strong> ₹10,000–₹20,000 per year.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDetails(this)">
+      <h3>Begum Hazrat Mahal Scholarship</h3>
+      <div class="details">
+        <p><strong>Eligibility:</strong> Minority girls from Class 9–12.</p>
+        <p><strong>Exam:</strong> No exam; merit + income-based.</p>
+        <p><strong>Benefits:</strong> ₹5,000–₹6,000 annually.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Scholarship details expanded 🎉</div>
+
+  <script>
+    function toggleDetails(card) {
+      const allCards = document.querySelectorAll('.card');
+      allCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>

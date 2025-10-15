@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi-Stream Assessment</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f0fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      color: #6a5acd;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 10px;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    button {
+      background: #6a5acd;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #5a4db2;
+    }
+
+    .cracker {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffcc00 40%, transparent 41%);
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎓 Career Assessment</h2>
+    <form action="/quiz" method="POST">
+      <label>Name: <input type="text" name="name" required></label><br><br>
+      <p>Select your interested streams:</p>
+<label><input type="checkbox" name="streams" value="science"> Science</label><br>
+<label><input type="checkbox" name="streams" value="accounting"> Accounting</label><br>
+<label><input type="checkbox" name="streams" value="finance"> Finance</label><br>
+<label><input type="checkbox" name="streams" value="economics"> Economics</label><br>
+<label><input type="checkbox" name="streams" value="engineering"> Engineering</label><br>
+<label><input type="checkbox" name="streams" value="computerScience"> Computer Science</label><br>
+<label><input type="checkbox" name="streams" value="journalism"> Journalism</label><br>
+<label><input type="checkbox" name="streams" value="law"> Law</label><br>
+<label><input type="checkbox" name="streams" value="arts"> Arts</label><br>
+<label><input type="checkbox" name="streams" value="humanities"> Humanities</label><br><br>
+      <button type="submit">Start Assessment</button>
+    </form>
+  </div>
+
+  <script>
+    function launchCrackers() {
+      const colors = ["#ffcc00", "#ff6666", "#66ccff", "#99ff99", "#ff99cc"];
+      for (let i = 0; i < 20; i++) {
+        const cracker = document.createElement("div");
+        cracker.className = "cracker";
+        cracker.style.top = `${Math.random() * window.innerHeight}px`;
+        cracker.style.left = `${Math.random() * window.innerWidth}px`;
+        cracker.style.background = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(cracker);
+        setTimeout(() => cracker.remove(), 1000);
+      }
+    }
+
+    function shareResult() {
+      const text = `🎓 Career Assessment Result\nName: ${document.querySelector("p b").innerText}\nRecommended Stream: ${document.querySelector("h3").innerText.replace("🎯 Recommended Stream: ", "")}`;
+      const url = window.location.href;
+
+      // List of share URLs for different platforms
+      const shareLinks = [
+      {
+        name: "WhatsApp",
+        url: `https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`
+      },
+      {
+        name: "Instagram",
+        url: `https://www.instagram.com/` // Instagram does not support direct text sharing via URL
+      },
+      {
+        name: "Facebook",
+        url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`
+      },
+      {
+        name: "Twitter",
+        url: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`
+      },
+      {
+        name: "Telegram",
+        url: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`
+      },
+      {
+        name: "Message",
+        url: `sms:?body=${encodeURIComponent(text + "\n" + url)}`
+      },
+      {
+        name: "LinkedIn",
+        url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
+      }
+      ];
+      
+
+      // Use any available share API if possible
+
+      // Add PDF download option
+      const pdfBtn = document.createElement("button");
+      pdfBtn.innerText = "Download as PDF";
+      pdfBtn.style.display = "block";
+      pdfBtn.style.margin = "18px auto 0";
+      pdfBtn.style.background = "#6a5acd";
+      pdfBtn.style.color = "#fff";
+      pdfBtn.style.border = "none";
+      pdfBtn.style.borderRadius = "6px";
+      pdfBtn.style.padding = "8px 18px";
+      pdfBtn.style.cursor = "pointer";
+      pdfBtn.onclick = function () {
+        // Create a simple PDF using jsPDF
+        const doc = new window.jspdf.jsPDF();
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.text("🎓 Career Assessment Result", 10, 20);
+        doc.setFontSize(14);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Name: ${document.querySelector("p b").innerText}`, 10, 35);
+        doc.text(`Recommended Stream: ${document.querySelector("h3").innerText.replace("🎯 Recommended Stream: ", "")}`, 10, 50);
+        doc.save("career-assessment-result.pdf");
+      };
+      shareLinks.push({
+        name: "Download PDF",
+        url: "#",
+        custom: true,
+        element: pdfBtn
+      });
+      if (navigator.share) {
+      navigator.share({ title: "My Career Result", text, url });
+      return;
+      }
+
+      // Otherwise, show custom share options
+      let shareBox = document.getElementById("custom-share-box");
+      if (shareBox) shareBox.remove();
+
+      shareBox = document.createElement("div");
+      shareBox.id = "custom-share-box";
+      shareBox.style.position = "fixed";
+      shareBox.style.top = "50%";
+      shareBox.style.left = "50%";
+      shareBox.style.transform = "translate(-50%, -50%)";
+      shareBox.style.background = "#fff";
+      shareBox.style.padding = "24px";
+      shareBox.style.borderRadius = "12px";
+      shareBox.style.boxShadow = "0 4px 24px rgba(0,0,0,0.15)";
+      shareBox.style.zIndex = "10000";
+      shareBox.style.textAlign = "center";
+
+      shareBox.innerHTML = "<h4>Share Result</h4>";
+
+      shareLinks.forEach(link => {
+      const btn = document.createElement("a");
+      btn.href = link.url;
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      btn.style.display = "inline-block";
+      btn.style.margin = "8px";
+      btn.style.padding = "10px 18px";
+      btn.style.background = "#6a5acd";
+      btn.style.color = "#fff";
+      btn.style.borderRadius = "6px";
+      btn.style.textDecoration = "none";
+      btn.innerText = link.name;
+      shareBox.appendChild(btn);
+      });
+
+      // Close button
+      const closeBtn = document.createElement("button");
+      closeBtn.innerText = "Close";
+      closeBtn.style.display = "block";
+      closeBtn.style.margin = "18px auto 0";
+      closeBtn.style.background = "#ccc";
+      closeBtn.style.color = "#333";
+      closeBtn.style.border = "none";
+      closeBtn.style.borderRadius = "6px";
+      closeBtn.style.padding = "8px 18px";
+      closeBtn.style.cursor = "pointer";
+      closeBtn.onclick = () => shareBox.remove();
+      shareBox.appendChild(closeBtn);
+
+      document.body.appendChild(shareBox);
+    }
+    
+
+    window.onload = () => {
+      launchCrackers();
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setInterval(() => {
+        const cracker = document.createElement("div");
+        cracker.className = "cracker";
+        cracker.style.left = Math.random() * window.innerWidth + "px";
+        cracker.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(cracker);
+        setTimeout(() => cracker.remove(), 1000);
+      }, 500);
+    });
+  </script>
+</body>
+</html>

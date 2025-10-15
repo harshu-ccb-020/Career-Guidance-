@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      padding: 40px;
+      text-align: center;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 1rem;
+      margin: 10px;
+      border-radius: 8px;
+    }
+    #questionBox {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    #answerBox {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2563eb;
+    }
+    #recommendations {
+      margin-top: 30px;
+      font-size: 1.1rem;
+      color: #444;
+    }
+    #assessmentBtn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎙️ Voice-Based Career Quiz</h2>
+  <label>Completed Class:
+    <select id="classSelect">
+      <option value="10th">10th</option>
+      <option value="12th">12th</option>
+    </select>
+  </label>
+  <button onclick="startQuiz()">Start Quiz</button>
+
+  <div id="questionBox"></div>
+  <div id="answerBox"></div>
+  <div id="recommendations"></div>
+
+  <script>
+    let questions = [];
+    let current = 0;
+    let answers = [];
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-IN";
+      speechSynthesis.speak(utterance);
+    }
+
+    function listen() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("answerBox").innerText = `You said: ${transcript}`;
+        answers.push(transcript.toLowerCase());
+        current++;
+        setTimeout(() => nextQuestion(), 1000);
+      };
+
+      recognition.onerror = (event) => {
+        document.getElementById("answerBox").innerText = `Error: ${event.error}`;
+      };
+
+      recognition.start();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        document.getElementById("questionBox").innerText = q;
+        speak(q);
+        setTimeout(() => listen(), 3000);
+      } else {
+        showRecommendations();
+      }
+    }
+
+    function startQuiz() {
+      const completedClass = document.getElementById("classSelect").value;
+      fetch("/get-questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completedClass })
+      })
+      .then(res => res.json())
+      .then(data => {
+        questions = data.questions;
+        current = 0;
+        answers = [];
+        nextQuestion();
+      });
+    }
+
+    function showRecommendations() {
+      const recs = [];
+
+      if (answers.some(a => a.includes("math") || a.includes("calculation"))) {
+        recs.push("You seem to enjoy Mathematics. Consider Science or Commerce.");
+      }
+      if (answers.some(a => a.includes("science") || a.includes("experiment"))) {
+        recs.push("You show interest in Science. Explore Engineering or Medical fields.");
+      }
+      if (answers.some(a => a.includes("writing") || a.includes("literature") || a.includes("books"))) {
+        recs.push("You enjoy reading and writing. Arts or Humanities could be a good fit.");
+      }
+      if (answers.some(a => a.includes("business") || a.includes("finance"))) {
+        recs.push("Commerce and Business studies might suit your interests.");
+      }
+      if (answers.some(a => a.includes("computer") || a.includes("coding") || a.includes("technology"))) {
+        recs.push("Technology and Computer Science could be a great path.");
+      }
+
+      const output = recs.length > 0
+        ? `<h3>🎯 Recommended Stream(s):</h3><ul>${recs.map(r => `<li>${r}</li>`).join("")}</ul>`
+        : `<p>No strong matches found. Try the full assessment.</p>`;
+
+      document.getElementById("recommendations").innerHTML = `
+        ${output}
+        <p style="margin-top:20px; font-weight:bold;">Still confused? Attempt the assessment.</p>
+        <button id="assessmentBtn" onclick="window.open('http://localhost:3005', '_blank')">Attempt Assessment</button>
+      `;
+    }
+  </script>
+</body>
+</html>

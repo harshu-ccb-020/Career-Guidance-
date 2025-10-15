@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career & Education Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      text-align: center;
+      padding: 40px 20px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      background: linear-gradient(to right, #2563eb, #9333ea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 40px 32px;
+      text-align: center;
+    }
+    p {
+      color: #4a5568;
+      margin-bottom: 32px;
+      font-size: 1.1rem;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+   .nav-link {
+  margin: 0 18px;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+}
+
+/* Default colors */
+.nav-link:nth-child(1) {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+.nav-link:nth-child(2) {
+  color: #9333ea;
+  border-color: #9333ea;
+}
+.nav-link:nth-child(3) {
+  color: #059669;
+  border-color: #059669;
+}
+
+/* Hover effects */
+.nav-link:nth-child(1):hover {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+.nav-link:nth-child(2):hover {
+  background: #9333ea;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.4);
+}
+.nav-link:nth-child(3):hover {
+  background: #059669;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(5, 150, 105, 0.4);
+}
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+      background: #e0e7ff;
+      padding: 18px 0;
+      margin-bottom: 18px;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track img {
+      height: 64px;
+      margin: 0 28px;
+      vertical-align: middle;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      background: #fff;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    #studentIcon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    #studentIcon img {
+      height: 40px;
+      border-radius: 50%;
+    }
+    #studentIcon span {
+      margin-left: 8px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    #profileSection {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 280px;
+      z-index: 1000;
+    }
+    #profileSection h3 {
+      margin-top: 0;
+      color: #4b3869;
+    }
+    #profileContent {
+      font-size: 0.95rem;
+      color: #4a5568;
+    }
+    #logoutBtn {
+      margin-top: 12px;
+      background: #9333ea;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e0 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 6px;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+  </style>
+</head>
+<body>
+
+<div class="header" style="letter-spacing: 1px; font-style: italic; text-shadow: 1px 2px 8px #c7d2fe;">
+  One-Stop Personalized Career Guidance and Education Advisor
+</div>
+
+<nav style="text-align:center; margin-top: 18px; margin-bottom: 10px;">
+  <a href="newcolleges.html" class="nav-link">Colleges</a>
+  <a href="timeline.html" class="nav-link">Timeline</a>
+  <a href="scholarship.html" class="nav-link">Scholarships</a>
+</nav>
+
+<div id="studentIcon" onclick="toggleProfile()">
+  <img src="studenticon.jpg" alt="Student Icon">
+  <span id="studentName"></span>
+</div>
+
+<div class="marquee-container">
+  <div class="marquee-track">
+    <img src="confusion.jpg" alt="Confusion" style="height:96px;">
+    <img src="digital.jpg" alt="Digital" style="height:96px;">
+    <img src="lotofways.jpg" alt="Lot of Ways" style="height:96px;">
+    <img src="achivement.jpg" alt="Achievement" style="height:96px;">
+    <img src="assessmenttag.jpg" alt="Assessment" style="height:96px;">
+    <img src="graduation.jpg" alt="Graduation" style="height:96px;">
+    <img src="achivement.jpg" alt="Achievement" style="height:96px;">
+    <img src="confusion.jpg" alt="Confusion" style="height:96px;">
+    <img src="lotofways.jpg" alt="Lot of Ways" style="height:96px;">
+    <img src="digital.jpg" alt="Digital" style="height:96px;">
+    <img src="assessmenttag.jpg" alt="Assessment" style="height:96px;">
+  </div>
+</div>
+
+<div class="container">
+  <p>🎓 Career & Education Advisor</p>
+  <p>Start your personalized Guidance by taking a short quiz.</p>
+  <a href="quiz.html"><button>Start Quiz</button></a>
+</div>
+
+<div id="profileSection">
+  <h3>👤 Student Profile</h3>
+  <div id="profileContent"></div>
+  <button id="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<footer style="text-align:center; margin-top:40px; color:#6b7280; font-size:1rem; padding-bottom:24px;">
+  &copy; Govt of Jammu & Kashmir
+</footer>
+
+<script>
+  window.onload = function() {
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+    const username = sessionStorage.getItem("loggedInUser");
+    const student = students.find(s => s.username === username);
+    if (student) {
+      document.getElementById("studentName").textContent = student.name;
+    } else {
+      document.getElementById("studentName").textContent = "";
+    }
+  };
+
+  function toggleProfile() {
+  const section = document.getElementById("profileSection");
+  section.style.display = section.style.display === "none" ? "block" : "none";
+
+  const profileContent = document.getElementById("profileContent");
+  profileContent.innerHTML = `
+    <div class="skeleton" style="width: 80%;"></div>
+    <div class="skeleton" style="width: 60%;"></div>
+    <div class="skeleton" style="width: 90%;"></div>
+    <div class="skeleton" style="width: 70%;"></div>
+    <div class="skeleton" style="width: 50%;"></div>
+  `;
+
+  setTimeout(() => {
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+    const username = sessionStorage.getItem("loggedInUser");
+    const student = students.find(s => s.username === username);
+
+    if (student) {
+      profileContent.innerHTML = `
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Username:</strong> ${student.username}</p>
+        <p><strong>DOB:</strong> ${student.dob}</p>
+        <p><strong>Phone:</strong> ${student.phone}</p>
+        <p><strong>Email:</strong> ${student.email}</p>
+      `;
+    } else {
+      profileContent.innerHTML = `<p>Hello Student, Willing to Log out?</p>`;
+    }
+  }, 1200); // Simulate loading delay
+}
+
+  function logout() {
+    sessionStorage.removeItem("loggedInUser");
+    document.getElementById("profileSection").style.display = "none";
+    document.getElementById("studentName").textContent = "";
+    alert("You have been logged out.");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
